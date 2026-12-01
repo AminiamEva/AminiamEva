@@ -161,7 +161,7 @@ def render(stars, edges, theme):
     ET.SubElement(svg, "rect", width=str(WIDTH), height=str(HEIGHT), fill=background)
     connections = ET.SubElement(svg, "g", {
         "stroke": line_color, "stroke-opacity": line_opacity,
-        "stroke-width": ".65", "stroke-linecap": "round",
+        "stroke-width": ".80", "stroke-linecap": "round",
     })
     for first, second in edges:
         (x1, y1), (x2, y2) = stars[first][0], stars[second][0]
