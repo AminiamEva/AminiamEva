@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="title">
   <title id="title">GitHub contribution star map</title>
   <rect width="900" height="300" fill="#f7f7f4" />
-  <g stroke="#52627a" stroke-opacity=".23" stroke-width=".65" stroke-linecap="round">
+  <g stroke="#52627a" stroke-opacity=".23" stroke-width=".80" stroke-linecap="round">
     <line x1="858.13" y1="268.35" x2="836.35" y2="275.86" />
     <line x1="858.13" y1="268.35" x2="844.58" y2="242.66" />
     <line x1="870.97" y1="136.66" x2="863.63" y2="121.19" />
