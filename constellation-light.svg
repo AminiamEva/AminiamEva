@@ -8,6 +8,12 @@
     <line x1="858.13" y1="180.09" x2="828.64" y2="178.66" />
     <line x1="861.33" y1="164.42" x2="834.89" y2="141.45" />
   </g>
+  <style>
+@keyframes twinkle { 50% { opacity: var(--dim); } }
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle { animation: twinkle var(--duration) ease-in-out var(--delay) infinite; }
+}
+</style>
   <g fill="#333f50">
     <circle cx="225.49" cy="176.87" r="0.82" opacity="0.45" />
     <circle cx="233.48" cy="145.37" r="0.72" opacity="0.39" />
@@ -23,9 +29,9 @@
     <circle cx="504.82" cy="130.68" r="0.72" opacity="0.39" />
     <circle cx="511.40" cy="48.98" r="0.72" opacity="0.39" />
     <circle cx="547.48" cy="191.76" r="0.72" opacity="0.39" />
-    <circle cx="558.90" cy="195.54" r="0.72" opacity="0.39" />
+    <circle cx="558.90" cy="195.54" r="0.72" opacity="0.39" class="twinkle" style="--dim:0.30;--duration:9s;--delay:-1.7s" />
     <circle cx="578.47" cy="245.69" r="0.92" opacity="0.50" />
-    <circle cx="585.57" cy="101.93" r="0.72" opacity="0.39" />
+    <circle cx="585.57" cy="101.93" r="0.72" opacity="0.39" class="twinkle" style="--dim:0.30;--duration:8s;--delay:0.0s" />
     <circle cx="594.41" cy="94.44" r="0.72" opacity="0.39" />
     <circle cx="603.64" cy="163.19" r="0.82" opacity="0.45" />
     <circle cx="625.08" cy="21.91" r="1.64" opacity="0.75" />
