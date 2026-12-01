@@ -106,6 +106,10 @@ class ArtworkTests(unittest.TestCase):
             self.assertIsNotNone(svg.find("svg:title", NS))
             self.assertEqual(len(svg.findall(".//svg:circle", NS)), len(self.stars))
             self.assertEqual(svg.findall(".//svg:text", NS), [])
+            twinkling = svg.findall('.//svg:circle[@class="twinkle"]', NS)
+            self.assertTrue(0 < len(twinkling) <= 7)
+            self.assertEqual(len({star.get("style") for star in twinkling}), len(twinkling))
+            self.assertIn("(prefers-reduced-motion: no-preference)", svg.find("svg:style", NS).text)
             variants[theme] = [
                 (node.tag, tuple((key, value) for key, value in node.attrib.items()
                                  if key not in {"fill", "stroke", "stroke-opacity"}))

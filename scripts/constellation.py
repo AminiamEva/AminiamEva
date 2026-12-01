@@ -168,6 +168,16 @@ def render(stars, edges, theme):
         ET.SubElement(connections, "line", x1=f"{x1:.2f}", y1=f"{y1:.2f}",
                       x2=f"{x2:.2f}", y2=f"{y2:.2f}")
 
+    # Rank by the stable, date-seeded y coordinate so a rolling window rarely changes the selection.
+    twinkling = sorted(range(len(stars)), key=lambda i: stars[i][0][1] * 1009 % 1)
+    phases = {i: phase for phase, i in enumerate(twinkling[:min(7, len(stars) // 20)])}
+    if phases:
+        ET.SubElement(svg, "style").text = """
+@keyframes twinkle { 50% { opacity: var(--dim); } }
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle { animation: twinkle var(--duration) ease-in-out var(--delay) infinite; }
+}
+"""
     points = ET.SubElement(svg, "g", fill=star_color)
     brightest = sorted(range(len(stars)), key=lambda i: (-stars[i][3], i))[:4]
     for i, ((x, y), radius, opacity, count) in enumerate(stars):
@@ -176,8 +186,12 @@ def render(stars, edges, theme):
                 "d": f"M{x - 3.6:.2f} {y:.2f}h7.2 M{x:.2f} {y - 3.6:.2f}v7.2",
                 "stroke": star_color, "stroke-width": ".62", "stroke-opacity": ".53",
             })
-        ET.SubElement(points, "circle", cx=f"{x:.2f}", cy=f"{y:.2f}", r=f"{radius:.2f}",
-                      opacity=f"{opacity:.2f}")
+        circle = ET.SubElement(points, "circle", cx=f"{x:.2f}", cy=f"{y:.2f}", r=f"{radius:.2f}",
+                               opacity=f"{opacity:.2f}")
+        if i in phases:
+            phase = phases[i]
+            circle.set("class", "twinkle")
+            circle.set("style", f"--dim:{opacity * .76:.2f};--duration:{8 + phase}s;--delay:{-phase * 1.7:.1f}s")
     ET.indent(svg, space="  ")
     return ET.tostring(svg, encoding="utf-8", xml_declaration=True) + b"\n"
 
