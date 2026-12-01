@@ -65,7 +65,7 @@ class ArtworkTests(unittest.TestCase):
         self.assertEqual(len(self.stars), sum(count > 0 for count in self.days.values()))
         for (x, y), radius, opacity, count in self.stars:
             self.assertTrue(16 <= x <= 884 and 20 <= y <= 280)
-            self.assertTrue(1.50 <= radius <= 2.50 and .59 <= opacity <= .90)
+            self.assertTrue(2.42 <= radius <= 3.50 and .59 <= opacity <= .90)
         self.assertLess(self.stars[0][1], self.stars[-1][1])
         rearranged = dict(reversed(list(self.days.items())))
         self.assertEqual(self.stars, constellation.layout(rearranged, START, END))
@@ -77,7 +77,7 @@ class ArtworkTests(unittest.TestCase):
         days = {START + timedelta(days=i): count for i, count in enumerate((1, 3, 100, 2**31 - 1))}
         sizes_and_opacities = [star[1:3] for star in constellation.layout(days, START, END)]
         (low_radius, low_opacity), (usual_radius, usual_opacity), peak, extreme = sizes_and_opacities
-        self.assertGreaterEqual(low_radius, 1.50)
+        self.assertGreaterEqual(low_radius, 2.42)
         self.assertGreaterEqual(low_opacity, .59)
         self.assertGreater(usual_radius, low_radius)
         self.assertGreater(usual_opacity, low_opacity)

@@ -100,7 +100,7 @@ def layout(days, start, end):
         seed = sha256(day.isoformat().encode()).digest()
         x = 22 + 856 * (day - start).days / max(1, (end - start).days) + (seed[0] / 255 - .5) * 12
         strength = min(1, log1p(count) / log1p(48))
-        radius = 1.30 + 1.20 * strength
+        radius = 2.20 + 1.30 * strength
         opacity = .53 + .37 * strength
 
         for offset in range(1, len(seed), 2):
@@ -183,7 +183,7 @@ def render(stars, edges, theme):
     for i, ((x, y), radius, opacity, count) in enumerate(stars):
         if count >= 18 and i in brightest:
             ET.SubElement(points, "path", {
-                "d": f"M{x - 3.6:.2f} {y:.2f}h7.2 M{x:.2f} {y - 3.6:.2f}v7.2",
+                "d": f"M{x - 4.7:.2f} {y:.2f}h9.4 M{x:.2f} {y - 4.7:.2f}v9.4",
                 "stroke": star_color, "stroke-width": ".62", "stroke-opacity": ".53",
             })
         circle = ET.SubElement(points, "circle", cx=f"{x:.2f}", cy=f"{y:.2f}", r=f"{radius:.2f}",
