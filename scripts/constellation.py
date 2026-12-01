@@ -100,8 +100,8 @@ def layout(days, start, end):
         seed = sha256(day.isoformat().encode()).digest()
         x = 22 + 856 * (day - start).days / max(1, (end - start).days) + (seed[0] / 255 - .5) * 12
         strength = min(1, log1p(count) / log1p(48))
-        radius = .62 + 1.55 * strength ** 1.6
-        opacity = .28 + .61 * strength
+        radius = 1.30 + 1.20 * strength
+        opacity = .53 + .37 * strength
 
         for offset in range(1, len(seed), 2):
             sample = int.from_bytes(seed[offset:offset + 2], "big") / 65535
