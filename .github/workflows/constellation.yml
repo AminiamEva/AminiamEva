@@ -1,0 +1,56 @@
+name: Contribution star map
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-star-map
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+
+      - name: Test the generator
+        run: python3 -m unittest discover -s tests -p test_constellation.py
+
+      - name: Generate and validate both SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Optional Actions secret with GraphQL access if GITHUB_TOKEN is insufficient.
+          CONTRIBUTION_TOKEN: ${{ secrets.CONTRIBUTION_TOKEN }}
+        run: python3 scripts/constellation.py "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/constellation"
+
+      - name: Publish updated SVGs
+        shell: bash
+        run: |
+          if git ls-remote --exit-code origin refs/heads/output >/dev/null; then
+            git fetch --depth=1 origin refs/heads/output
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then
+              exit "$status"
+            fi
+            git switch --orphan output
+          fi
+
+          cp "$RUNNER_TEMP/constellation"/constellation-{dark,light}.svg .
+          git add -- constellation-dark.svg constellation-light.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update contribution star map'
+          git push origin HEAD:refs/heads/output
